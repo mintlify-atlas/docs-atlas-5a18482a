@@ -1,0 +1,116 @@
+---
+title: "Marquee: animated scrolling brand ticker"
+sidebarTitle: "Marquee"
+description: "Documentation for the Pikanté Marquee.astro component — a horizontally scrolling brand ticker with fire-accent background and infinite CSS animation."
+---
+
+The `Marquee` component is a full-width horizontally scrolling ticker that sits between the Hero and Products sections. It reinforces brand identity with a vivid fire-orange background (`var(--accent)`) and an infinite looping scroll of brand phrases rendered in the Anton display typeface — no JavaScript required.
+
+## How it works
+
+The component contains a single `.marquee-track` flex row whose width is set to `max-content`. The track holds a set of text `<span>` items separated by circular dot dividers. The items are written such that two visual copies fill the track, allowing the CSS animation to shift the whole strip left by exactly 50% before snapping back — creating a perfectly seamless loop.
+
+<CardGroup cols={2}>
+  <Card title="Pure CSS animation" icon="wand-magic-sparkles">
+    A single `@keyframes scroll` rule drives the loop. No scroll listeners, no JavaScript timers.
+  </Card>
+  <Card title="Decorative only" icon="eye-slash">
+    The outer wrapper carries `aria-hidden="true"`, so screen readers skip it entirely.
+  </Card>
+  <Card title="Accent background" icon="palette">
+    Background is `var(--accent)` — `oklch(65% 0.21 35deg)`, the same fire orange-red used throughout the brand.
+  </Card>
+  <Card title="Anton typeface" icon="font">
+    Text is set in Anton at `34px`, uppercase, white — matching the site's display heading style.
+  </Card>
+</CardGroup>
+
+## Content items
+
+The ticker contains the following labels in order, separated by dot dividers:
+
+| # | Text |
+|---|---|
+| 1 | PIKANTÉ |
+| 2 | Hecho en Honduras |
+| 3 | Michemix |
+| 4 | Hecho en Honduras |
+| 5 | Sabor auténtico |
+| 6 | Micheladas |
+
+Each dot is a `<span class="dot">` — a `10 × 10 px` white circle with a subtle `box-shadow` glow.
+
+## CSS animation
+
+The animation keyframe simply translates the track to the left by half its total width:
+
+```css
+@keyframes scroll {
+  to { transform: translateX(-50%); }
+}
+```
+
+The track is animated continuously at `20s linear infinite`, which means the full loop completes once every 20 seconds at constant speed. Because the track width is `max-content` and items are written to fill two visual lengths, the `–50%` endpoint aligns perfectly with the starting position, giving an invisible seam.
+
+```css
+/* ============ MARQUEE ============ */
+.marquee {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 22px 0;
+  overflow: hidden;
+  background: var(--accent); /* fire orange-red */
+}
+
+.marquee-track {
+  display: flex;
+  gap: 60px;
+  white-space: nowrap;
+  animation: scroll 20s linear infinite;
+  width: max-content; /* lets the flex row grow beyond the viewport */
+}
+
+.marquee span {
+  font-family: 'Anton', sans-serif;
+  font-size: 34px;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+  color: #fff;
+  user-select: none;
+}
+
+.marquee .dot {
+  align-self: center;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 16px rgba(255,255,255,.4);
+}
+
+@keyframes scroll {
+  to { transform: translateX(-50%); }
+}
+```
+
+<Tip>
+  To change the scroll speed, adjust the `20s` duration on the `.marquee-track` animation rule in `global.css`. A lower value (e.g. `12s`) makes the ticker faster; a higher value (e.g. `35s`) slows it down. The seamless loop is purely geometric — changing the duration never breaks the repeat.
+</Tip>
+
+<Note>
+  The marquee animation is automatically disabled for users who have `prefers-reduced-motion: reduce` set in their OS accessibility preferences. The global CSS rule `@media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }` stops the motion while still displaying the ticker content statically.
+</Note>
+
+## Full component source
+
+```astro
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>PIKANTÉ</span><span class="dot"></span>
+    <span>Hecho en Honduras</span><span class="dot"></span>
+    <span>Michemix</span><span class="dot"></span>
+    <span>Hecho en Honduras</span><span class="dot"></span>
+    <span>Sabor auténtico</span><span class="dot"></span>
+    <span>Micheladas</span><span class="dot"></span>
+  </div>
+</div>
+```

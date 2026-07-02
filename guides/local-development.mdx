@@ -1,0 +1,109 @@
+---
+title: "Local development environment for Pikanté Landing"
+sidebarTitle: "Local Dev"
+description: "Set up a local Pikanté development environment: prerequisites, cloning, dependency installation, dev server, and available npm scripts."
+---
+
+Pikanté Landing is built with [Astro 6](https://astro.build) and TypeScript. The local development experience is fast and zero-config — Astro's dev server starts in under a second and hot-reloads components as you edit them. This guide walks you through everything needed to go from a fresh machine to a running local environment.
+
+## Prerequisites
+
+Before cloning the project, make sure your machine meets the following requirements:
+
+| Requirement | Minimum version | Check |
+|---|---|---|
+| **Node.js** | `>= 22.12.0` | `node --version` |
+| **npm** | bundled with Node | `npm --version` |
+
+The project's `package.json` declares the engine requirement explicitly:
+
+```json package.json
+{
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}
+```
+
+If `node --version` returns a version older than `22.12.0`, upgrade via [nvm](https://github.com/nvm-sh/nvm) or the [official Node.js installer](https://nodejs.org) before continuing.
+
+## Setup
+
+<Steps>
+  ### Clone the repository
+
+  ```bash
+  git clone <url-del-repo>
+  ```
+
+  ### Navigate into the project directory
+
+  ```bash
+  cd pikante-landing
+  ```
+
+  ### Install dependencies
+
+  ```bash
+  npm install
+  ```
+
+  This installs Astro, the React integration, Tailwind CSS v4, Lucide icons, and all other packages listed in `package.json`.
+
+  ### Start the development server
+
+  ```bash
+  npm run dev
+  ```
+
+  Astro will print a local URL once the server is ready:
+
+  ```
+  🚀  astro  v6.x.x started in Xms
+
+  ┃ Local    http://localhost:4321/
+  ┃ Network  use --host to expose
+  ```
+
+  Open [http://localhost:4321](http://localhost:4321) in your browser to see the Pikanté landing page.
+</Steps>
+
+## Available npm scripts
+
+All commands are run from the project root:
+
+| Script | Underlying command | What it does |
+|---|---|---|
+| `npm run dev` | `astro dev` | Starts the dev server at `localhost:4321` with Hot Module Replacement |
+| `npm run build` | `astro build` | Compiles a production-ready static site into `./dist/` |
+| `npm run preview` | `astro preview` | Serves the `./dist/` build locally to verify it before deploying |
+| `npm run astro` | `astro` | Runs any Astro CLI command (e.g. `npm run astro -- --help`) |
+
+## Hot Module Replacement (HMR)
+
+Astro's dev server ships with HMR out of the box. When you save a `.astro`, `.css`, or TypeScript file, the browser reflects the change immediately — no manual refresh required, and without losing scroll position or component state. This applies to:
+
+- **Component files** (`src/components/*.astro`) — template and prop changes reload only the affected component
+- **Global CSS** (`src/styles/global.css`) — style changes are injected without a full page reload
+- **Page files** (`src/pages/*.astro`) — layout or import changes trigger a fast page update
+
+## TypeScript
+
+The project's `tsconfig.json` extends Astro's `strict` preset, which enables strict null checks, `noImplicitAny`, and other safety rules. Any TypeScript error in a component frontmatter or script block will surface in the terminal alongside the dev server output — no separate `tsc` run needed.
+
+<Note>
+  Astro component files (`.astro`) support TypeScript directly inside the frontmatter — the `---` fenced block at the top of each file. All imports, props, and local logic in that block are fully type-checked, just like a regular `.ts` file.
+</Note>
+
+## VS Code extension
+
+The project includes a `.vscode/extensions.json` recommendation that VS Code will surface automatically when you open the workspace:
+
+```json .vscode/extensions.json
+{
+  "recommendations": ["astro-build.astro-vscode"],
+  "unwantedRecommendations": []
+}
+```
+
+The **Astro** extension (`astro-build.astro-vscode`) provides syntax highlighting, IntelliSense, and inline TypeScript diagnostics for `.astro` files. When you open the project, VS Code will prompt you to install it. You can also install it manually from the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=astro-build.astro-vscode).

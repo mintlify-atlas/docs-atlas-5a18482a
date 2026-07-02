@@ -1,0 +1,114 @@
+{
+  "projectType": "frontend",
+  "projectName": "Pikanté Landing",
+  "projectDescription": "Official marketing landing page for Pikanté, a premium artisanal michelada mix brand made in Honduras, built with Astro 6 and React.",
+  "theme": "willow",
+  "primaryColor": "#d93783",
+  "lightColor": "#040404",
+  "darkColor": "#df8cb9",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Overview",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart"
+            ]
+          },
+          {
+            "group": "Project Structure",
+            "pages": [
+              "structure/overview",
+              "structure/components",
+              "structure/styling"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Components",
+        "groups": [
+          {
+            "group": "Layout",
+            "pages": [
+              "components/nav",
+              "components/footer",
+              "components/marquee"
+            ]
+          },
+          {
+            "group": "Sections",
+            "pages": [
+              "components/hero",
+              "components/products",
+              "components/howto",
+              "components/whatis",
+              "components/lifestyle",
+              "components/stores",
+              "components/faq"
+            ]
+          },
+          {
+            "group": "Interactive",
+            "pages": [
+              "components/prep-video"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Guides",
+        "groups": [
+          {
+            "group": "Development",
+            "pages": [
+              "guides/local-development",
+              "guides/deployment",
+              "guides/customization"
+            ]
+          },
+          {
+            "group": "Brand",
+            "pages": [
+              "guides/brand",
+              "guides/content"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Astro 6 static site with React islands for interactive components",
+    "Dark cinematic design with a fire/chile color palette using OKLCH colors",
+    "Scroll-reveal animations with IntersectionObserver",
+    "Autoplay video hero with play/mute controls (PrepVideo React island)",
+    "Animated marquee brand bar",
+    "Product catalog with interactive size variant pills and live price updates",
+    "Three-step preparation guide with hover-animated step cards",
+    "Store locator listing retail points across Honduras cities",
+    "Accordion FAQ with smooth max-height transitions",
+    "Responsive navigation with scroll-spy active link highlighting",
+    "Film grain CSS overlay for cinematic atmosphere",
+    "Tailwind CSS v4 with Vite plugin alongside custom CSS variables",
+    "Social links to Instagram, TikTok, and WhatsApp",
+    "Deployable to Vercel, Netlify, or Cloudflare Pages as a static site"
+  ],
+  "publicApiSurface": [
+    "npm run dev — start dev server at localhost:4321",
+    "npm run build — generate production build in ./dist/",
+    "npm run preview — preview production build locally",
+    "npm run astro — run Astro CLI commands",
+    "PrepVideo component — React island with play/pause and mute/unmute controls",
+    "Products section — variant pills (250ml / 570ml / 1L) with JavaScript price update",
+    "FAQ accordion — click-to-expand with single-open behavior",
+    "Scroll-reveal .reveal / .reveal.in CSS classes with IntersectionObserver",
+    "Nav scroll-spy — highlights active section link as user scrolls",
+    "Stores section — data-driven city/place list in Stores.astro",
+    "CSS custom properties: --fire, --accent, --bg, --carbon, --char, --text-1..4, --smoke, --paper, --lime, --chile",
+    "Global CSS utility classes: .container, .eyebrow, .mono, .h-display, .btn, .btn-primary, .btn-ghost, .section-head, .reveal"
+  ]
+}

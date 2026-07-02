@@ -1,0 +1,122 @@
+---
+title: "Pikanté project directory structure and layout"
+sidebarTitle: "Overview"
+description: "Understand how the Pikanté landing page repository is organized: source directories, public assets, config files, and the single-page entry point."
+---
+
+Pikanté is a single-page Astro 6 site. Every piece of UI, copy, and media lives in a tightly scoped directory tree — no page router, no nested routes, no content collections. Understanding where things live is the fastest way to get productive with the codebase.
+
+## Directory tree
+
+```text
+/
+├── public/
+│   ├── assets/
+│   │   ├── prep-video.mp4          # Short-form preparation video
+│   │   ├── hero-bottle.webp
+│   │   ├── hero-fire.webp
+│   │   ├── lifestyle-night.webp
+│   │   ├── lifestyle-overhead.webp
+│   │   ├── lifestyle-pool.webp
+│   │   ├── logo-flame.webp
+│   │   ├── logo-wordmark.webp
+│   │   ├── logo.png
+│   │   ├── logo_no_background.png
+│   │   ├── pikante_escarcha.webp
+│   │   ├── pikante_hielo.webp
+│   │   ├── prep-overhead.webp
+│   │   ├── product-limes.webp
+│   │   └── products-row.webp
+│   ├── favicon.ico
+│   ├── favicon.png
+│   ├── favicon.svg
+│   └── favicon.webp
+├── src/
+│   ├── components/
+│   │   ├── Nav.astro
+│   │   ├── Hero.astro
+│   │   ├── Marquee.astro
+│   │   ├── Products.astro
+│   │   ├── HowTo.astro
+│   │   ├── WhatIs.astro
+│   │   ├── Stores.astro
+│   │   ├── Lifestyle.astro
+│   │   ├── Faq.astro
+│   │   ├── Footer.astro
+│   │   ├── PrepVideo.jsx           # React island (client:visible)
+│   │   ├── SocialProof.astro       # currently commented out
+│   │   └── Offer.astro             # currently commented out
+│   ├── images/                     # (reserved for Astro Image assets)
+│   ├── pages/
+│   │   └── index.astro             # Single entry point — the entire site
+│   └── styles/
+│       └── global.css              # All custom CSS + design tokens
+├── astro.config.mjs                # Astro + Vite configuration
+├── tsconfig.json
+└── package.json
+```
+
+## The single entry point
+
+`src/pages/index.astro` is the only page in the project. Astro's file-based router maps it to `/`, so the entire landing experience — from the nav bar to the footer — is assembled in that one file. It imports `global.css` first, then mounts every section component in reading order:
+
+```astro
+---
+import '../styles/global.css';
+import Nav        from '../components/Nav.astro';
+import Hero       from '../components/Hero.astro';
+import Marquee    from '../components/Marquee.astro';
+import WhatIs     from '../components/WhatIs.astro';
+import HowTo      from '../components/HowTo.astro';
+import Products   from '../components/Products.astro';
+import Stores     from '../components/Stores.astro';
+// import SocialProof from '../components/SocialProof.astro';
+import Lifestyle  from '../components/Lifestyle.astro';
+// import Offer    from '../components/Offer.astro';
+import Faq        from '../components/Faq.astro';
+import Footer     from '../components/Footer.astro';
+---
+```
+
+The **rendered order** in the `<body>` is:
+
+```text
+Nav → Hero → Marquee → Products → HowTo → WhatIs → Stores → Lifestyle → Faq → Footer
+```
+
+<Note>
+  `SocialProof` and `Offer` are fully implemented components that are currently commented out in `index.astro`. Uncommenting either import and its corresponding JSX tag is all that is needed to re-enable them.
+</Note>
+
+## Component import vs. render order
+
+In `index.astro`, the import order at the top of the frontmatter fence (`---`) does **not** have to match the render order in the `<body>`. The actual on-screen order is determined solely by the element sequence in the template — `WhatIs` is imported before `HowTo`, for example, but `HowTo` appears first in the rendered page.
+
+## The `public/` directory
+
+Astro copies everything in `public/` to the build output verbatim, preserving the same path structure. That means any file in `public/` is accessible from the browser at the equivalent root-relative URL:
+
+| File on disk | URL in browser |
+|---|---|
+| `public/assets/prep-video.mp4` | `/assets/prep-video.mp4` |
+| `public/favicon.png` | `/favicon.png` |
+| `public/assets/hero-bottle.webp` | `/assets/hero-bottle.webp` |
+
+No import statement is needed — reference these files directly in `src` attributes or CSS `url()` calls as root-relative paths.
+
+## Config files
+
+<CardGroup cols={2}>
+  <Card title="astro.config.mjs" icon="gear">
+    Registers the `@astrojs/react` integration (for `PrepVideo.jsx`) and the `@tailwindcss/vite` Vite plugin. No separate `tailwind.config.js` file is used — Tailwind v4 is configured entirely through the Vite plugin and the `@import "tailwindcss"` directive in `global.css`.
+  </Card>
+  <Card title="package.json" icon="box">
+    Declares `astro ^6.3.5`, `react ^19.2.6`, `tailwindcss ^4.3.0`, and `@tailwindcss/vite ^4.3.0` as runtime dependencies. Node ≥ 22.12.0 is required.
+  </Card>
+  <Card title="tsconfig.json" icon="code">
+    Standard Astro TypeScript configuration. The project is typed end-to-end; `.astro` files and the React island both benefit from IDE type-checking.
+  </Card>
+  <Card title="src/styles/global.css" icon="paintbrush">
+    The single stylesheet. Imports Tailwind v4 via `@import "tailwindcss"`, declares all CSS custom properties (design tokens), and defines every utility class and component style used across the site.
+  </Card>
+</CardGroup>

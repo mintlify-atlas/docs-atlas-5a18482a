@@ -1,0 +1,152 @@
+---
+title: "Deploy Pikanté Landing to Vercel, Netlify, or Cloudflare"
+sidebarTitle: "Deployment"
+description: "Build and deploy the Pikanté static site to Vercel, Netlify, or Cloudflare Pages — all require only a production build command and a publish directory."
+---
+
+Pikanté Landing is a fully static site. Running `npm run build` produces a self-contained `./dist/` folder of HTML, CSS, JavaScript, and media files — no server runtime, no serverless functions, and no environment variables. Any platform that can serve static files will work; the three most common are covered below.
+
+## Production build
+
+Before deploying, generate the production build locally to confirm everything compiles cleanly:
+
+```bash
+npm run build
+```
+
+Astro writes all output to `./dist/`. You can preview that build with:
+
+```bash
+npm run preview
+```
+
+This serves `./dist/` at `http://localhost:4321` so you can verify the final output before it goes live.
+
+## Deploy targets
+
+<Tabs>
+  <Tab title="Vercel">
+    Vercel auto-detects Astro projects and pre-fills the correct settings. You can deploy via the Vercel dashboard or the CLI.
+
+    **Dashboard (recommended)**
+
+    1. Push the repository to GitHub, GitLab, or Bitbucket.
+    2. Open [vercel.com/new](https://vercel.com/new) and import the repository.
+    3. Vercel detects the Astro framework preset automatically. Confirm the settings:
+
+    | Setting | Value |
+    |---|---|
+    | **Framework Preset** | Astro |
+    | **Build Command** | `npm run build` |
+    | **Output Directory** | `dist` |
+
+    4. Click **Deploy**. Vercel runs the build and publishes `dist/`.
+
+    **CLI**
+
+    ```bash
+    # Install the Vercel CLI once
+    npm install -g vercel
+
+    # From the project root
+    vercel
+    ```
+
+    Follow the interactive prompts. On the first run, Vercel links the project and detects the Astro preset. Subsequent deploys use `vercel --prod`.
+  </Tab>
+
+  <Tab title="Netlify">
+    Netlify supports both Git-based continuous deployment and direct folder uploads.
+
+    **Git integration (recommended)**
+
+    1. Push the repository to GitHub, GitLab, or Bitbucket.
+    2. Open [app.netlify.com](https://app.netlify.com) → **Add new site** → **Import an existing project**.
+    3. Select the repository and set the build configuration:
+
+    | Setting | Value |
+    |---|---|
+    | **Build command** | `npm run build` |
+    | **Publish directory** | `dist` |
+
+    4. Click **Deploy site**. Netlify runs the build on every push to your production branch.
+
+    **CLI (manual deploy)**
+
+    ```bash
+    # Install the Netlify CLI once
+    npm install -g netlify-cli
+
+    # Build locally first
+    npm run build
+
+    # Deploy the dist folder
+    netlify deploy --dir=dist
+
+    # When ready to go live
+    netlify deploy --dir=dist --prod
+    ```
+  </Tab>
+
+  <Tab title="Cloudflare Pages">
+    Cloudflare Pages serves assets from its global CDN with no per-request costs on the free tier.
+
+    **Dashboard**
+
+    1. Push the repository to GitHub or GitLab.
+    2. Open the [Cloudflare dashboard](https://dash.cloudflare.com) → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.
+    3. Select the repository and configure the build settings:
+
+    | Setting | Value |
+    |---|---|
+    | **Framework preset** | Astro |
+    | **Build command** | `npm run build` |
+    | **Build output directory** | `dist` |
+
+    4. Click **Save and Deploy**. Cloudflare Pages builds the project and deploys to a `*.pages.dev` subdomain. You can attach a custom domain afterwards.
+
+    <Tip>
+      Cloudflare Pages automatically creates a preview deployment for every non-production branch push, so you can review changes before merging to main.
+    </Tip>
+  </Tab>
+</Tabs>
+
+## Static output — no adapter required
+
+<Note>
+  No `adapter` needs to be added to `astro.config.mjs` for these deployments. Astro's default output mode is `static`, which is exactly what all three platforms expect. Adding a server adapter (e.g. `@astrojs/vercel`) is only necessary if you need server-side rendering — Pikanté Landing does not.
+</Note>
+
+The current `astro.config.mjs` is intentionally minimal:
+
+```js astro.config.mjs
+// @ts-check
+import { defineConfig } from 'astro/config';
+
+import react from '@astrojs/react';
+
+import tailwindcss from '@tailwindcss/vite';
+
+// https://astro.build/config
+export default defineConfig({
+  integrations: [react()],
+
+  vite: {
+    plugins: [tailwindcss()]
+  }
+});
+```
+
+No `output: 'server'`, no adapter — Astro defaults to `output: 'static'` and generates a fully pre-rendered site.
+
+## Bandwidth considerations
+
+The `public/assets/prep-video.mp4` file (~4 MB) is included in the static build and served directly as a binary asset. On free-tier hosting plans, large binary files count against your bandwidth quota. Keep the following in mind:
+
+- **Vercel** free tier has a 100 GB/month bandwidth limit — the video should be fine for moderate traffic.
+- **Netlify** free tier includes 100 GB/month; after that, charges apply.
+- **Cloudflare Pages** does not charge for bandwidth, making it the most cost-efficient option for a media-heavy static site.
+
+<Warning>
+  If traffic spikes significantly (e.g. a viral social post), the 4 MB video will dominate your bandwidth consumption. Consider hosting the video on a CDN (Cloudflare Stream, Bunny.net, or a similar service) and swapping the `<video src>` to an external URL to eliminate the file from your static build.
+</Warning>

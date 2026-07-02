@@ -1,47 +1,110 @@
 ---
-title: "Quickstart"
-description: "Begin with a guide on the fastest path to a successful outcome"
+title: "Get started with Pikanté Landing"
+sidebarTitle: "Quickstart"
+description: "Clone the Pikanté repository, install dependencies, and start the Astro dev server in under two minutes with this step-by-step quickstart guide."
 ---
 
-Describe how someone begins using your product. What is the first thing they need to do? Are there any prerequisites?
-
-A quickstart should take someone from zero to using your product. They'll get a quick win and a sense of what they can accomplish.
+Pikanté Landing is a static Astro 6 site, so the local development setup is minimal — you need Node.js and npm, and the dev server starts in seconds. Follow the steps below to go from zero to a running local preview.
 
 ## Prerequisites
 
-Before you begin, you must have:
+Before you begin, make sure your environment meets the following requirements:
 
-- Requirement one (for example, Node.js 18+, a free account, an API key)
-- Requirement two (for example, a compatible device, a compatible browser, a compatible operating system)
+- **Node.js >= 22.12.0** — enforced by the `engines` field in `package.json`. Use [nvm](https://github.com/nvm-sh/nvm) or [fnm](https://github.com/Schniz/fnm) to manage versions if needed.
+- **npm** — bundled with Node.js; no separate installation required.
 
-## Get started
+<Note>
+  The project does not use Yarn, pnpm, or Bun. The lockfile committed to the repository is `package-lock.json`, so using npm is strongly recommended to avoid lockfile conflicts.
+</Note>
+
+## Steps
 
 <Steps>
-  <Step title="Install">
-    Describe how to install your product or sign up.
+  <Step title="Clone the repository">
+    Clone the Pikanté landing page repo and navigate into the project directory:
 
     ```bash
-    npm install your-package
+    git clone https://github.com/luigitemu/pikante-landing.git
+    cd pikante-landing
     ```
   </Step>
-  <Step title="Configure">
-    Describe any setup or configuration needed before first use.
+
+  <Step title="Install dependencies">
+    Install all project dependencies with npm:
 
     ```bash
-    your-cli init
+    npm install
     ```
+
+    This will install Astro 6, React 19, Tailwind CSS v4 (Vite plugin), `@lucide/astro`, and all related type definitions.
   </Step>
-  <Step title="Run it">
-    Show the first thing a user does to see it working.
+
+  <Step title="Start the development server">
+    Start the Astro dev server with hot module replacement:
 
     ```bash
-    your-cli start
+    npm run dev
     ```
+
+    Astro will print a local URL once the server is ready. Open [http://localhost:4321](http://localhost:4321) in your browser to see the landing page.
+
+    ```
+    🚀  astro  v6.x.x started in Xms
+
+    ┃ Local    http://localhost:4321/
+    ┃ Network  use --host to expose
+    ```
+
+    The dev server watches all files under `src/` and reloads automatically on save — including `.astro` components, `.css` styles, and React island files.
+  </Step>
+
+  <Step title="Build for production">
+    When you are ready to generate a deployable artifact, run the production build:
+
+    ```bash
+    npm run build
+    ```
+
+    Astro compiles and optimizes the entire site into the `./dist/` directory. The output is pure static HTML, CSS, and JS — no Node.js runtime is required to serve it.
+
+    <Tip>
+      After building, run `npm run preview` to serve the `./dist/` output locally through Astro's built-in preview server. This is the most accurate way to catch any discrepancies between dev and production behavior before deploying.
+    </Tip>
   </Step>
 </Steps>
 
-<Tip>
-  Give people a way to get help. This could be a link to a support page, a chat with a customer support agent, or a forum for your product.
+## Available scripts
 
-  Example: Need help? Reach out to us at [support@yourcompany.com](mailto:support@yourcompany.com).
-</Tip>
+All commands are run from the project root:
+
+<CodeGroup>
+
+```bash npm run dev
+# Starts the Astro dev server with HMR at http://localhost:4321
+npm run dev
+```
+
+```bash npm run build
+# Compiles and bundles the site into ./dist/ for production deployment
+npm run build
+```
+
+```bash npm run preview
+# Serves the ./dist/ build locally to verify production output
+npm run preview
+```
+
+```bash npm run astro
+# Passes arguments directly to the Astro CLI
+# Examples:
+#   npm run astro -- --help
+#   npm run astro -- info
+#   npm run astro -- add react
+npm run astro -- --help
+```
+
+</CodeGroup>
+
+<Note>
+  Pikanté Landing is a 100% static site — `npm run build` produces plain HTML, CSS, and JavaScript files with no server runtime dependency. The output in `./dist/` can be deployed directly to any static hosting provider such as Vercel, Netlify, or Cloudflare Pages without configuring a Node.js server.
+</Note>
