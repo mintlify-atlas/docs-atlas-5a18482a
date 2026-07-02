@@ -12,21 +12,7 @@ Pikanté is a single-page Astro 6 site. Every piece of UI, copy, and media lives
 /
 ├── public/
 │   ├── assets/
-│   │   ├── prep-video.mp4          # Short-form preparation video
-│   │   ├── hero-bottle.webp
-│   │   ├── hero-fire.webp
-│   │   ├── lifestyle-night.webp
-│   │   ├── lifestyle-overhead.webp
-│   │   ├── lifestyle-pool.webp
-│   │   ├── logo-flame.webp
-│   │   ├── logo-wordmark.webp
-│   │   ├── logo.png
-│   │   ├── logo_no_background.png
-│   │   ├── pikante_escarcha.webp
-│   │   ├── pikante_hielo.webp
-│   │   ├── prep-overhead.webp
-│   │   ├── product-limes.webp
-│   │   └── products-row.webp
+│   │   └── prep-video.mp4          # Short-form preparation video (served at /assets/prep-video.mp4)
 │   ├── favicon.ico
 │   ├── favicon.png
 │   ├── favicon.svg
@@ -46,7 +32,22 @@ Pikanté is a single-page Astro 6 site. Every piece of UI, copy, and media lives
 │   │   ├── PrepVideo.jsx           # React island (client:visible)
 │   │   ├── SocialProof.astro       # currently commented out
 │   │   └── Offer.astro             # currently commented out
-│   ├── images/                     # (reserved for Astro Image assets)
+│   ├── images/
+│   │   ├── hero-bottle.webp
+│   │   ├── hero-fire.webp
+│   │   ├── lifestyle-night.webp
+│   │   ├── lifestyle-overhead.webp
+│   │   ├── lifestyle-pool.webp
+│   │   ├── logo-flame.webp
+│   │   ├── logo-wordmark.webp
+│   │   ├── logo.png
+│   │   ├── logo_no_background.png
+│   │   ├── pikante_escarcha.webp
+│   │   ├── pikante_hielo.webp
+│   │   ├── prep-overhead.webp
+│   │   ├── prep-video.mp4
+│   │   ├── product-limes.webp
+│   │   └── products-row.webp
 │   ├── pages/
 │   │   └── index.astro             # Single entry point — the entire site
 │   └── styles/
@@ -100,9 +101,13 @@ Astro copies everything in `public/` to the build output verbatim, preserving th
 |---|---|
 | `public/assets/prep-video.mp4` | `/assets/prep-video.mp4` |
 | `public/favicon.png` | `/favicon.png` |
-| `public/assets/hero-bottle.webp` | `/assets/hero-bottle.webp` |
+| `public/favicon.svg` | `/favicon.svg` |
 
 No import statement is needed — reference these files directly in `src` attributes or CSS `url()` calls as root-relative paths.
+
+## The `src/images/` directory
+
+Image assets used by components (product photos, lifestyle shots, logos, and the preparation video) live in `src/images/`. These are **not** served from `public/` — components import them directly and Astro's asset pipeline (or a plain relative `src` path) handles the reference at build time.
 
 ## Config files
 

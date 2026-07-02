@@ -1,7 +1,7 @@
 ---
-title: "PrepVideo: autoplay React video island"
+title: "PrepVideo.jsx — autoplay React video island component"
 sidebarTitle: "PrepVideo"
-description: "Documentation for PrepVideo.jsx — a React 19 island component that autoplays a muted preparation video with play/pause and mute/unmute controls."
+description: "Pikanté PrepVideo.jsx: React island that autoplays a muted looping video with IntersectionObserver pause/resume, plus play/pause and mute/unmute controls."
 ---
 
 `PrepVideo.jsx` is the **only React component** in the Pikanté landing. It renders a looping preparation video alongside a branded aside panel, and ships full play/pause and mute/unmute controls. Because it is a React island, it must be used with an Astro `client:*` directive.
@@ -156,7 +156,7 @@ The video frame is `aspect-ratio: 9/16` with a `max-height: 720px` cap, giving i
     <em>en acción.</em>
   </h3>
   <p>
-    15 segundos son suficientes para que te prepares la mejor michelada, Pikanté.
+    15 segundos son suficientes para que te prepares la mejor michelada , Pikanté.
   </p>
 </aside>
 ```
@@ -282,7 +282,7 @@ export default function PrepVideo() {
           <em>en acción.</em>
         </h3>
         <p>
-          15 segundos son suficientes para que te prepares la mejor michelada, Pikanté.
+          15 segundos son suficientes para que te prepares la mejor michelada , Pikanté.
         </p>
       </aside>
     </div>

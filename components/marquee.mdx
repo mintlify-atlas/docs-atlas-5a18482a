@@ -1,14 +1,14 @@
 ---
-title: "Marquee: animated scrolling brand ticker"
+title: "Marquee.astro — animated scrolling brand ticker strip"
 sidebarTitle: "Marquee"
-description: "Documentation for the Pikanté Marquee.astro component — a horizontally scrolling brand ticker with fire-accent background and infinite CSS animation."
+description: "Pikanté Marquee.astro: full-width brand ticker with fire-orange background, six phrase items in Anton typeface, and a pure-CSS infinite scroll animation."
 ---
 
 The `Marquee` component is a full-width horizontally scrolling ticker that sits between the Hero and Products sections. It reinforces brand identity with a vivid fire-orange background (`var(--accent)`) and an infinite looping scroll of brand phrases rendered in the Anton display typeface — no JavaScript required.
 
 ## How it works
 
-The component contains a single `.marquee-track` flex row whose width is set to `max-content`. The track holds a set of text `<span>` items separated by circular dot dividers. The items are written such that two visual copies fill the track, allowing the CSS animation to shift the whole strip left by exactly 50% before snapping back — creating a perfectly seamless loop.
+The component contains a single `.marquee-track` flex row whose width is set to `max-content`. The track holds six text `<span>` items separated by circular dot dividers. The CSS `@keyframes scroll` rule translates the track to `translateX(-50%)`, which works because the track's natural `max-content` width extends well beyond the viewport — the animation simply slides the strip leftward continuously at `20s linear infinite`.
 
 <CardGroup cols={2}>
   <Card title="Pure CSS animation" icon="wand-magic-sparkles">

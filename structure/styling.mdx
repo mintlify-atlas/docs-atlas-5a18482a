@@ -21,6 +21,8 @@ The `@import "tailwindcss"` directive at the top of `global.css` activates the f
 
 ```js
 // astro.config.mjs
+import { defineConfig } from 'astro/config';
+import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
@@ -54,6 +56,12 @@ All tokens are declared on `:root`. The complete set from `global.css`:
   --char:   oklch(11% 0.010 260deg);   /* card surfaces */
   --line:   oklch(16% 0.008 260deg);   /* dividers */
   --line-2: oklch(22% 0.008 260deg);   /* subtle borders */
+
+  /* ── Ink scale (component fill layers) ── */
+  --ink-1:  oklch(5%  0.008 260deg);   /* deepest fill — same as --bg */
+  --ink-2:  oklch(8%  0.010 260deg);   /* card base */
+  --ink-3:  oklch(11% 0.010 260deg);   /* card gradient top */
+  --ink-4:  oklch(14% 0.010 260deg);   /* slightly lifted surface */
 
   /* ── Fire / chile accent palette ── */
   --fire:       oklch(65% 0.21  35deg);  /* primary accent — orange-red */

@@ -25,7 +25,7 @@ Whether you're setting up a local dev environment, understanding the component a
 
 ## What's inside
 
-The landing page is composed of independently-maintainable Astro components, each covering one section of the page. A single React island (`PrepVideo`) handles the interactive video player, while the rest of the site is rendered at build time as static HTML.
+The landing page is composed of independently-maintainable Astro components, each covering one section of the page. These include the full-viewport hero, product catalog, brand story blocks, preparation guide, lifestyle imagery, retail locator, FAQ accordion, and layout shells. A single React island (`PrepVideo`) handles the interactive video player, while the rest of the site is rendered at build time as static HTML.
 
 <CardGroup cols={3}>
   <Card title="Hero" icon="fire" href="/components/hero">
@@ -37,14 +37,45 @@ The landing page is composed of independently-maintainable Astro components, eac
   <Card title="How To" icon="list-ol" href="/components/howto">
     Three-step preparation guide with animated step cards.
   </Card>
+  <Card title="What Is Pikanté" icon="circle-info" href="/components/whatis">
+    Brand story section explaining the product and its origins.
+  </Card>
+  <Card title="Lifestyle" icon="image" href="/components/lifestyle">
+    Full-bleed lifestyle photography grid showcasing the brand aesthetic.
+  </Card>
   <Card title="Stores" icon="map-pin" href="/components/stores">
     Data-driven retail locator across Honduras cities.
   </Card>
   <Card title="FAQ" icon="circle-question" href="/components/faq">
     Accordion-style frequently asked questions section.
   </Card>
+  <Card title="Prep Video" icon="play" href="/components/prep-video">
+    React island with an interactive video player for the preparation tutorial.
+  </Card>
+  <Card title="Nav & Footer" icon="bars" href="/components/nav">
+    Sticky navigation bar and site footer layout components.
+  </Card>
+</CardGroup>
+
+## Guides
+
+These guides walk you through the full development lifecycle — from first clone to production deployment — and cover how to tailor the site's brand identity and content.
+
+<CardGroup cols={3}>
+  <Card title="Local Development" icon="laptop-code" href="/guides/local-development">
+    Set up your local environment and run the Astro dev server.
+  </Card>
   <Card title="Deployment" icon="cloud-arrow-up" href="/guides/deployment">
     Deploy to Vercel, Netlify, or Cloudflare Pages.
+  </Card>
+  <Card title="Customization" icon="sliders" href="/guides/customization">
+    Adjust layout, colors, and site-wide configuration options.
+  </Card>
+  <Card title="Brand" icon="palette" href="/guides/brand">
+    Update logos, color tokens, and typography to match your brand.
+  </Card>
+  <Card title="Content" icon="pen-to-square" href="/guides/content">
+    Edit copy, product data, store listings, and FAQ entries.
   </Card>
 </CardGroup>
 

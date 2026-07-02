@@ -131,12 +131,13 @@ Two decorative sub-spans live inside the `<h1>`:
 
 .hero-inner {
   display: grid;
-  grid-template-columns: 1fr;
-  text-align: center;
-  justify-items: center;
+  grid-template-columns: 1.05fr .95fr; /* initial declaration … */
   gap: 60px;
   align-items: end;
   min-height: calc(100vh - 200px);
+  grid-template-columns: 1fr;          /* … overridden on the same rule */
+  text-align: center;
+  justify-items: center;
 }
 ```
 

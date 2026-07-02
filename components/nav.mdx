@@ -1,7 +1,7 @@
 ---
-title: "Nav: sticky navigation bar with scroll-spy"
+title: "Nav.astro — sticky navigation bar with scroll-spy"
 sidebarTitle: "Nav"
-description: "Documentation for the Pikanté Nav.astro component — a fixed top navigation bar with logo, anchor links, social icons, and scroll-spy active state highlighting."
+description: "Pikanté Nav.astro: fixed top bar with logo, anchor links to Sabores, Preparar, Vida PIKANTÉ and FAQ, social icons, and scroll-spy highlight."
 ---
 
 The `Nav` component is the persistent top bar of the Pikanté landing page. It stays anchored to the viewport at all times, provides quick-scroll anchor links to every major section, and lights up the correct link as the user scrolls — all without any JavaScript framework dependency.
@@ -117,7 +117,6 @@ nav.nav {
   transition: color var(--t-fast);
 }
 .nav-links a:hover  { color: var(--white); }
-.nav-links a.active { color: var(--accent); }   /* scroll-spy highlight */
 
 .nav-socials { display: flex; align-items: center; gap: 18px; }
 .nav-socials a {
@@ -129,6 +128,9 @@ nav.nav {
 @media (max-width: 760px) {
   .nav-links { display: none; } /* hidden on mobile */
 }
+
+/* defined at end of global.css, after all other nav rules */
+.nav-links a.active { color: var(--accent); } /* scroll-spy highlight */
 ```
 
 <Note>

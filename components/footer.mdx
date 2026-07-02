@@ -1,7 +1,7 @@
 ---
-title: "Footer: brand footer with socials and legal"
+title: "Footer.astro — brand footer with socials and legal"
 sidebarTitle: "Footer"
-description: "Documentation for the Pikanté Footer.astro component — brand logo, social links, copyright notice, distributor credit, and the large decorative wordmark."
+description: "Pikanté Footer.astro: logo column, social links, © 2026 copyright, Grupo Futura distributor credit, and the large decorative outlined PIKANTÉ wordmark."
 ---
 
 The `Footer` component closes every page of the Pikanté landing site. It contains a brand column with logo and social links, a legal bottom bar, and a large decorative outlined wordmark that reinforces brand identity at the bottom of the scroll.
@@ -44,7 +44,7 @@ import LifestylePool from '../images/logo.png';
 
 ## Social links
 
-The three social anchors inside `.foot-brand .socials` share the same platforms as the nav bar but use larger `20 × 20` icons set inside circular `45 × 45` border rings. Hovering fills the ring with `var(--accent)` and flips the icon colour to the dark ink background.
+Three social anchors inside `.foot-brand .socials` share the same platforms as the nav bar. Each SVG has `width={iconsWidth} height={iconsWidth}` (where `const iconsWidth = 20`) as its source attribute, but the CSS rule `.foot-brand .socials svg { width: 15px; height: 15px }` constrains the rendered display size to 15 px. Icons sit inside circular `45 × 45` border rings; hovering fills the ring with `var(--accent)` and flips the icon colour to the dark ink background.
 
 | Platform | URL |
 |---|---|

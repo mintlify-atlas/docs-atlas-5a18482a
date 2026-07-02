@@ -104,7 +104,7 @@ const FlameSize = 20;
             <button class="variant-pill"        data-variant="v1l">1 Litro</button>
           </div>
           <div class="prod-row2">
-            <span class="chiles" aria-label="Picante 2 de 5">
+            <span class="chiles" aria-label="Picante 1 de 5">
               <Flame width={FlameSize} height={FlameSize} fill="currentColor" class="text-(--fire)" />
               <Flame width={FlameSize} height={FlameSize} fill="currentColor" class="opacity-20 text-(--fire)" />
               <Flame width={FlameSize} height={FlameSize} fill="currentColor" class="opacity-20 text-(--fire)" />
@@ -143,10 +143,10 @@ Every `.price` span carries three `data-*` attributes that encode the price stri
 
 The inline `<script>` block wires every `.prod` card independently so variant pills in one card don't affect the other:
 
-```js
+```ts
 document.querySelectorAll('.prod').forEach((card) => {
-  const pills = card.querySelectorAll('.variant-pill');
-  const priceEl = card.querySelector('.price');
+  const pills = card.querySelectorAll<HTMLButtonElement>('.variant-pill');
+  const priceEl = card.querySelector<HTMLElement>('.price');
 
   pills.forEach((pill) => {
     pill.addEventListener('click', () => {
@@ -156,9 +156,9 @@ document.querySelectorAll('.prod').forEach((card) => {
       pill.classList.add('active');
 
       // 3. Read the matching data attribute from the price element
-      const key = pill.dataset.variant;          // e.g. "v250"
+      const key = pill.dataset.variant as string;  // e.g. "v250"
       if (priceEl && priceEl.dataset[key]) {
-        const [amount, size] = priceEl.dataset[key].split(' · ');
+        const [amount, size] = priceEl.dataset[key]!.split(' · ');
         // 4. Re-render price with muted size label
         priceEl.innerHTML =
           `${amount} <span style="color:var(--text-4)">&middot; ${size}</span>`;

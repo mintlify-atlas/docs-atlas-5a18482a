@@ -1,7 +1,7 @@
 ---
-title: "FAQ: accordion-style frequently asked questions"
+title: "FAQ Section: accordion questions and answers component"
 sidebarTitle: "FAQ"
-description: "Documentation for Faq.astro — an accordion FAQ section with five questions about Pikanté, including JavaScript single-open accordion behavior."
+description: "Documents Faq.astro — a single-open accordion with five Pikanté FAQs covering cerveza pairing, spice level, alcohol content, shelf life, and shipping."
 ---
 
 `Faq.astro` renders the **Preguntas Frecuentes** section — an accordion list of five questions anchored at `id="faq"`. A small inline `<script>` enforces single-open behavior: clicking a question closes any currently open item before expanding the selected one.
@@ -24,7 +24,7 @@ All five FAQ items as defined in the component source:
     Refrigerada hasta 4 meses. Abierta 30 días bajo refrigeración.
   </Accordion>
   <Accordion title="¿Hacen envíos?">
-    A los 18 departamentos de Honduras. Entregas a domicilio en 24–48 horas posteriores a tu pedido.
+    A los 18 departamentos de Honduras. Entregas a domicilio en 24-48 horas posteriores a tu pedido.
   </Accordion>
 </AccordionGroup>
 
@@ -75,11 +75,18 @@ Answer panels use a `max-height` transition rather than `height: auto` (which ca
 }
 ```
 
-The `+` icon on each button rotates its vertical bar via a CSS transform, turning the `+` into a `−` when open:
+The `+` icon on each button rotates its vertical bar via a CSS transform. By default the `::after` bar is rotated 90° (forming the cross / `+`). When the item opens, it rotates back to 0° (collapsing to a `−`):
 
 ```css
+/* default (closed): ::after is perpendicular → forms + shape */
+.faq-q .plus::after {
+  transform: rotate(90deg);
+  transition: transform var(--t);
+}
+
+/* open: ::after returns to 0° → forms − shape */
 .faq-item[data-open="true"] .faq-q .plus::after {
-  transform: rotate(0deg); /* collapsed: rotate(90deg) → + shape */
+  transform: rotate(0deg);
 }
 ```
 
